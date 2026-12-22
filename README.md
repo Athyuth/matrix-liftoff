@@ -6,7 +6,7 @@
 
 macOS 13+ &nbsp; · &nbsp; Objective-C &nbsp; · &nbsp; AVFoundation &nbsp; · &nbsp; Local playback
 
-[Build](#build) &nbsp; / &nbsp; [Controls](#controls) &nbsp; / &nbsp; [Performance](#performance)
+[Download the wallpaper](#avengers-in-4k) &nbsp; / &nbsp; [Build](#build) &nbsp; / &nbsp; [Controls](#controls) &nbsp; / &nbsp; [Performance](#performance)
 
 </div>
 
@@ -16,14 +16,22 @@ Matrix Liftoff plays your own silent video behind the desktop icons on your main
 
 The player uses a native macOS video layer. It keeps the source resolution and frame rate, scales to fill your screen, and crops the edges if the aspect ratios differ.
 
+## Avengers in 4K
+
+**[Download Avengers-4K.mp4](https://github.com/Athyuth/matrix-liftoff/releases/download/v1.0.0/Avengers-4K.mp4)** · 316 MB · 3840 × 2160 · 48 fps · 51.25 seconds
+
+Iron Man lifts off, Spider-Man swings through, Captain America dissolves into code, and Thor calls down lightning before the loop begins again.
+
+The [GitHub release](https://github.com/Athyuth/matrix-liftoff/releases/tag/v1.0.0) includes the finished video and credits. The original 3D models stay private.
+
 ## Build
 
-Install the Xcode Command Line Tools and choose an MP4 that plays in QuickTime. The repository contains **no wallpaper footage, artwork, or models**.
+Install the Xcode Command Line Tools and save the wallpaper to Downloads. You can also substitute any local MP4 that plays in QuickTime.
 
 ```bash
 git clone https://github.com/Athyuth/matrix-liftoff.git
 cd matrix-liftoff
-./build.sh "$HOME/Movies/loop.mp4"
+./build.sh "$HOME/Downloads/Avengers-4K.mp4"
 open build/MatrixLiftoff.app
 ```
 
