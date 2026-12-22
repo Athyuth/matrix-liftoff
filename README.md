@@ -2,31 +2,30 @@
 
 # Matrix Liftoff
 
-**A live wallpaper that gives your Mac a break when you get to work.**
+**A 4K Avengers live wallpaper for macOS that pauses while you work.**
 
-macOS 13+ &nbsp; · &nbsp; Objective-C &nbsp; · &nbsp; AVFoundation &nbsp; · &nbsp; Local playback
+[![Four frames from the wallpaper showing Iron Man, Spider-Man landing, Captain America with his shield, and Thor raising Mjölnir](docs/avengers.jpg)](https://github.com/Athyuth/matrix-liftoff/releases/tag/v1.0.0)
 
-[Download the wallpaper](#avengers-in-4k) &nbsp; / &nbsp; [Build](#build) &nbsp; / &nbsp; [Controls](#controls) &nbsp; / &nbsp; [Performance](#performance)
+### [↓ Download the 4K wallpaper](https://github.com/Athyuth/matrix-liftoff/releases/download/v1.0.0/Avengers-4K.mp4)
+
+**3840 × 2160** &nbsp; · &nbsp; **48 fps** &nbsp; · &nbsp; **51.25 seconds** &nbsp; · &nbsp; **316 MB**
+
+[Set up on Mac](#build) &nbsp; · &nbsp; [Playback controls](#playback-controls) &nbsp; · &nbsp; [Release notes](https://github.com/Athyuth/matrix-liftoff/releases/tag/v1.0.0)
 
 </div>
 
 ---
 
-Matrix Liftoff plays your own silent video behind the desktop icons on your main display. Switch to another app and the video pauses. Return to the desktop and it picks up where you left off.
+Iron Man launches through falling code. Spider-Man lands, turns, and swings away. Captain America dissolves into the rain as Thor calls down lightning. The last flash fades back into the opening rain.
 
-The player uses a native macOS video layer. It keeps the source resolution and frame rate, scales to fill your screen, and crops the edges if the aspect ratios differ.
-
-## Avengers in 4K
-
-**[Download Avengers-4K.mp4](https://github.com/Athyuth/matrix-liftoff/releases/download/v1.0.0/Avengers-4K.mp4)** · 316 MB · 3840 × 2160 · 48 fps · 51.25 seconds
-
-Iron Man lifts off, Spider-Man swings through, Captain America dissolves into code, and Thor calls down lightning before the loop begins again.
-
-The [GitHub release](https://github.com/Athyuth/matrix-liftoff/releases/tag/v1.0.0) includes the finished video and credits. The original 3D models stay private.
+Matrix Liftoff plays the loop behind your desktop icons on your main display. Switch to another app and playback pauses. Return to Finder and the video picks up where you left off.
 
 ## Build
 
-Install the Xcode Command Line Tools and save the wallpaper to Downloads. You can also substitute any local MP4 that plays in QuickTime.
+**You’ll need macOS 13 or later and the Xcode Command Line Tools.** The download above is the video. These commands build the menu bar player on your Mac.
+
+1. Save **Avengers-4K.mp4** in your Downloads folder.
+2. Open Terminal and run the following commands.
 
 ```bash
 git clone https://github.com/Athyuth/matrix-liftoff.git
@@ -35,23 +34,27 @@ cd matrix-liftoff
 open build/MatrixLiftoff.app
 ```
 
-The script copies your video into the app and signs it locally. The original file can then move. To change the video, quit the player, move the previous app out of the build directory, and rebuild.
+3. Click the **airplane** in the menu bar to check playback. Switch to Finder to see the wallpaper move.
 
-**Launch at login** — Move the built app to Applications and add it to Open at Login in System Settings. Keep one copy installed.
+> **Start at login**
+> Move the built app to Applications, then add it to **Open at Login** in System Settings.
 
-## Controls
+## Playback controls
 
-Click the airplane in the menu bar to see the current playback status.
-
-| Menu item | Action |
+| Airplane menu | What it does |
 | --- | --- |
-| Pause While Using Other Apps | Enabled by default. Plays only while Finder is frontmost and the desktop is visible. |
-| Pause Flight / Resume Flight | Manually hold or resume playback. The automatic checks still apply. |
-| Quit Matrix Liftoff | Close the wallpaper layer and reveal your normal desktop. |
+| **Pause While Using Other Apps** | Keeps playback on the desktop by default. Turn it off to keep the wallpaper moving behind other apps. |
+| **Pause Flight** / **Resume Flight** | Pauses manually or returns control to the automatic checks. |
+| **Quit Matrix Liftoff** | Reveals your usual desktop background. |
 
 ## Performance
 
-The player pauses instead of reducing video quality. It checks visibility and load about every three seconds and listens for macOS session and thermal events.
+The native AVFoundation player keeps the video at its original resolution and frame rate. It pauses when the screen locks, the desktop is covered, or the Mac needs to cool down. The wallpaper fills the main display, so the edges may crop on some screens.
+
+<details>
+<summary><strong>When does playback pause and resume?</strong></summary>
+
+The app samples load about every three seconds and listens for system events.
 
 | Trigger | Resume condition |
 | --- | --- |
@@ -62,6 +65,17 @@ The player pauses instead of reducing video quality. It checks visibility and lo
 
 GPU readings depend on available Apple GPU counters. The coverage estimate uses window geometry. No screen images are captured.
 
-## Preparing a clean loop
+</details>
 
-Use a constant frame rate and match the motion across the cut. Export up to the frame immediately before the first frame repeats. Repeating that frame at both ends can create a visible hesitation. AVPlayerLooper queues the next pass automatically.
+<details>
+<summary><strong>Can I use my own video?</strong></summary>
+
+Yes. Replace the MP4 path in the build command with a local video that plays in QuickTime. The script copies the file into the app and signs the build locally. To rebuild, quit the player and move the previous app out of the build folder first.
+
+For a smooth loop, export at a constant frame rate and end one frame before the opening frame repeats. AVPlayerLooper queues the next pass automatically.
+
+</details>
+
+---
+
+**Credits** · Noncommercial fan project. The [Iron Man model by Grant Riley](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65) was rigged, animated, and rendered with particle effects under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The preview uses frames from the finished video. Original models and rigs are excluded.
